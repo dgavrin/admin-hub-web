@@ -1,6 +1,7 @@
 'use client';
 
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useRouter } from 'next/navigation';
 import { Alert, Button, Form, Spinner } from 'react-bootstrap';
 import { useForm } from 'react-hook-form';
 
@@ -23,6 +24,7 @@ function getErrorMessage(status?: number) {
 }
 
 export function LoginForm() {
+  const router = useRouter();
   const [login, { isLoading: isLoginLoading, error }] = useLoginMutation();
 
   const {
@@ -40,8 +42,15 @@ export function LoginForm() {
   const isLoading = isLoginLoading || isSubmitting;
 
   const onSubmit = async (data: LoginFormValues) => {
-    await login(data);
+    try {
+      await login(data).unwrap();
+      router.push('/users');
+    } catch (error) {
+      console.error(error);
+    }
   };
+
+  router.prefetch('/users');
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)}>
@@ -51,6 +60,7 @@ export function LoginForm() {
           type="email"
           disabled={isLoading}
           required
+          autoComplete="email"
           {...register('email')}
         />
         {errors.email && (
@@ -63,6 +73,7 @@ export function LoginForm() {
           type="password"
           required
           disabled={isLoading}
+          autoComplete="current-password"
           {...register('password')}
         />
         {errors.password && (

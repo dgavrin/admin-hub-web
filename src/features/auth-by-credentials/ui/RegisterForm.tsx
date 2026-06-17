@@ -66,6 +66,7 @@ export function RegisterForm() {
           type="text"
           required
           disabled={isLoading}
+          autoComplete="name"
           {...register('name')}
         />
         {errors.name && (
@@ -78,6 +79,7 @@ export function RegisterForm() {
           type="email"
           required
           disabled={isLoading}
+          autoComplete="email"
           {...register('email')}
         />
         {errors.email && (
@@ -90,6 +92,7 @@ export function RegisterForm() {
           type="password"
           required
           disabled={isLoading}
+          autoComplete="new-password"
           {...register('password')}
         />
         {errors.password && (
@@ -104,6 +107,7 @@ export function RegisterForm() {
           type="password"
           required
           disabled={isLoading}
+          autoComplete="new-password"
           {...register('confirmPassword')}
         />
         {errors.confirmPassword && (
