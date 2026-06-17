@@ -1,8 +1,10 @@
-import { InferType, object, string } from 'yup';
+import { InferType, object } from 'yup';
+
+import { emailSchema, passwordSchema } from '@shared/validations';
 
 export const loginSchema = object({
-  email: string().email('Invalid email address').required('Email is required'),
-  password: string().required('Password is required'),
+  email: emailSchema,
+  password: passwordSchema,
 });
 
 export type LoginFormValues = InferType<typeof loginSchema>;
