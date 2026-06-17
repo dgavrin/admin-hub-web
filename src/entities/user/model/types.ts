@@ -19,7 +19,7 @@ export interface LoginRequest {
 }
 
 export interface LoginResponse {
-  token: string;
+  accessToken: string;
   user: User;
 }
 
@@ -37,7 +37,7 @@ export interface BulkIdsRequest {
   ids: string[];
 }
 
-export interface BulkIdsResponse {
+export interface BulkResponse {
   success: number;
   failed: number;
 }

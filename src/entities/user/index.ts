@@ -1,11 +1,11 @@
+export { UserStatus } from './model/types';
 export type {
   User,
-  UserStatus,
   LoginRequest,
   LoginResponse,
   RegisterRequest,
   RegisterResponse,
   BulkIdsRequest,
-  BulkIdsResponse,
+  BulkResponse,
 } from './model/types';
 export { UserStatusBadge } from './ui/UserStatusBadge';
