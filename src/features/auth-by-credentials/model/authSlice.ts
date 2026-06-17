@@ -8,8 +8,7 @@ interface AuthState {
 }
 
 const initialState: AuthState = {
-  accessToken:
-    typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null,
+  accessToken: null,
   user: null,
 };
 
@@ -17,6 +16,13 @@ const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
+    setAccessToken: (state, action: PayloadAction<string>) => {
+      state.accessToken = action.payload;
+      localStorage.setItem('accessToken', action.payload);
+    },
+    setUser: (state, action: PayloadAction<User>) => {
+      state.user = action.payload;
+    },
     setCredentials: (state, action: PayloadAction<LoginResponse>) => {
       state.accessToken = action.payload.accessToken;
       state.user = action.payload.user;
@@ -30,5 +36,6 @@ const authSlice = createSlice({
   },
 });
 
-export const { setCredentials, logout } = authSlice.actions;
+export const { setAccessToken, setUser, setCredentials, logout } =
+  authSlice.actions;
 export default authSlice.reducer;

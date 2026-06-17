@@ -1,0 +1,89 @@
+import { Button, Form, Stack } from 'react-bootstrap';
+import { BsPersonX, BsTrash, BsUnlock } from 'react-icons/bs';
+
+import { BulkIdsRequest } from '@entities/user';
+import { selectHasSelection } from '@features/user-selection';
+import {
+  useBlockUsersMutation,
+  useDeleteUnverifiedUsersMutation,
+  useDeleteUsersMutation,
+  useUnblockUsersMutation,
+} from '@features/users-actions';
+import { useAppSelector } from '@shared/store/hooks';
+import { IconButton } from '@shared/ui/iconButton';
+
+interface UserToolbarProps {
+  filterValue: string;
+  onFilterChange: (value: string) => void;
+}
+
+export function UserToolbar({ filterValue, onFilterChange }: UserToolbarProps) {
+  const selectedIds = useAppSelector((state) => state.selection.selectedIds);
+  const hasSelection = useAppSelector(selectHasSelection);
+
+  const [blockUsers, { isLoading: isBlockLoading }] = useBlockUsersMutation();
+  const [deleteUsers, { isLoading: isDeleteLoading }] =
+    useDeleteUsersMutation();
+  const [deleteUnverifiedUsers, { isLoading: isDeleteUnverifiedLoading }] =
+    useDeleteUnverifiedUsersMutation();
+  const [unblockUsers, { isLoading: isUnblockLoading }] =
+    useUnblockUsersMutation();
+
+  const isAnyLoading =
+    isBlockLoading ||
+    isDeleteLoading ||
+    isDeleteUnverifiedLoading ||
+    isUnblockLoading;
+  const actionDisabled = isAnyLoading || !hasSelection;
+
+  const handleAction =
+    (action: (body: BulkIdsRequest) => Promise<unknown>) => async () => {
+      await action({ ids: selectedIds });
+    };
+  const handleDeleteUnverified = async () => {
+    await deleteUnverifiedUsers();
+  };
+
+  return (
+    <Stack
+      direction="horizontal"
+      gap={2}
+      className="border-bottom flex-wrap p-2"
+    >
+      <Button
+        variant="primary"
+        size="sm"
+        onClick={handleAction(blockUsers)}
+        disabled={actionDisabled}
+      >
+        Block
+      </Button>
+      <IconButton
+        icon={<BsTrash />}
+        tooltip="Delete selected users"
+        disabled={actionDisabled}
+        onClick={handleAction(deleteUsers)}
+      />
+      <IconButton
+        icon={<BsUnlock />}
+        tooltip="Unblock selected users"
+        disabled={actionDisabled}
+        onClick={handleAction(unblockUsers)}
+      />
+      <IconButton
+        icon={<BsPersonX />}
+        tooltip="Delete unverified users"
+        disabled={isAnyLoading}
+        onClick={handleDeleteUnverified}
+      />
+      <Form.Control
+        type="text"
+        className="ms-auto"
+        style={{ maxWidth: '320px' }}
+        placeholder="Search by name or email"
+        value={filterValue}
+        onChange={(e) => onFilterChange(e.target.value)}
+      />
+    </Stack>
+  );
+}

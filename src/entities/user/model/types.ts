@@ -9,8 +9,8 @@ export interface User {
   name: string;
   email: string;
   status: UserStatus;
-  lastLoginAt: Date;
-  createdAt: Date;
+  lastLoginAt: string;
+  createdAt: string;
 }
 
 export interface LoginRequest {
