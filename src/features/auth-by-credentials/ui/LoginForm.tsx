@@ -50,8 +50,6 @@ export function LoginForm() {
     }
   };
 
-  router.prefetch('/users');
-
   return (
     <Form onSubmit={handleSubmit(onSubmit)}>
       <Form.Group className="mb-3" controlId="email">
