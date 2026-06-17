@@ -3,4 +3,5 @@ export {
   nameSchema,
   passwordSchema,
   confirmPasswordSchema,
+  createPasswordConfirmationSchema,
 } from './commonSchemas';

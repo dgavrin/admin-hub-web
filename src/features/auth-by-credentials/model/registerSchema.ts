@@ -1,7 +1,10 @@
 import { InferType, object } from 'yup';
 
-import { emailSchema, nameSchema } from '@shared/validations';
-import { createPasswordConfirmationSchema } from '@shared/validations/commonSchemas';
+import {
+  createPasswordConfirmationSchema,
+  emailSchema,
+  nameSchema,
+} from '@shared/validations';
 
 export const registerSchema = object({
   name: nameSchema,
