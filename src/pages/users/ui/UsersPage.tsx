@@ -31,6 +31,16 @@ export function UsersPage() {
           filterValue={filterValue}
           onFilterChange={setFilterValue}
         />
+        {isUsersLoading && (
+          <p className="text-muted user-select-none py-4 text-center">
+            Loading...
+          </p>
+        )}
+        {isUsersError && (
+          <p className="text-danger user-select-none py-4 text-center">
+            Failed to load users.
+          </p>
+        )}
         {!isUsersLoading && !isUsersError && (
           <UserTable users={filteredUsers ?? []} />
         )}

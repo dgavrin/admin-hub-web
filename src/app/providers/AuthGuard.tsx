@@ -12,14 +12,17 @@ interface AuthGuardProps {
 export function AuthGuard({ children }: AuthGuardProps) {
   const router = useRouter();
   const accessToken = useAppSelector((state) => state.auth.accessToken);
+  const isAuthInitialized = useAppSelector(
+    (state) => state.auth.isAuthInitialized,
+  );
 
   useEffect(() => {
-    if (!accessToken) {
+    if (isAuthInitialized && !accessToken) {
       router.push('/login');
     }
-  }, [accessToken, router]);
+  }, [accessToken, isAuthInitialized, router]);
 
-  if (!accessToken) {
+  if (!isAuthInitialized || !accessToken) {
     return null;
   }
 

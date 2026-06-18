@@ -1,25 +1,18 @@
 'use client';
 
-import { ReactNode, useEffect, useRef } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { Provider } from 'react-redux';
 
-import { setAccessToken } from '@features/auth-by-credentials';
+import { hydrateAuth } from '@features/auth-by-credentials';
 import { AppStore, makeStore } from '@shared/store/store';
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const storeRef = useRef<AppStore>(undefined);
-  // eslint-disable-next-line react-hooks/refs
-  if (!storeRef.current) {
-    storeRef.current = makeStore();
-  }
+  const [store] = useState<AppStore>(() => makeStore());
 
   useEffect(() => {
-    const accessToken = localStorage.getItem('accessToken');
-    if (accessToken && storeRef.current) {
-      storeRef.current.dispatch(setAccessToken(accessToken));
-    }
-  }, []);
+    const accessToken = window.localStorage.getItem('accessToken');
+    store.dispatch(hydrateAuth(accessToken));
+  }, [store]);
 
-  // eslint-disable-next-line react-hooks/refs
-  return <Provider store={storeRef.current}>{children}</Provider>;
+  return <Provider store={store}>{children}</Provider>;
 }

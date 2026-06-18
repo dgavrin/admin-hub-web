@@ -1,6 +1,5 @@
 export {
-  setAccessToken,
-  setUser,
+  hydrateAuth,
   setCredentials,
   logout,
   default as authReducer,
