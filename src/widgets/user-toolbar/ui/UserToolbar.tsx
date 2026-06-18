@@ -1,5 +1,5 @@
 import { Button, Form, Stack } from 'react-bootstrap';
-import { BsPersonX, BsTrash, BsUnlock } from 'react-icons/bs';
+import { BsLock, BsPersonX, BsTrash, BsUnlock } from 'react-icons/bs';
 
 import { BulkIdsRequest } from '@entities/user';
 import { selectHasSelection } from '@features/user-selection';
@@ -53,28 +53,33 @@ export function UserToolbar({ filterValue, onFilterChange }: UserToolbarProps) {
       <Button
         variant="primary"
         size="sm"
+        style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
         onClick={handleAction(blockUsers)}
         disabled={actionDisabled}
       >
+        <BsLock />
         Block
       </Button>
-      <IconButton
-        icon={<BsTrash />}
-        tooltip="Delete selected users"
-        disabled={actionDisabled}
-        onClick={handleAction(deleteUsers)}
-      />
       <IconButton
         icon={<BsUnlock />}
         tooltip="Unblock selected users"
         disabled={actionDisabled}
         onClick={handleAction(unblockUsers)}
+        variant="outline-primary"
+      />
+      <IconButton
+        icon={<BsTrash />}
+        tooltip="Delete selected users"
+        disabled={actionDisabled}
+        onClick={handleAction(deleteUsers)}
+        variant="outline-danger"
       />
       <IconButton
         icon={<BsPersonX />}
         tooltip="Delete unverified users"
         disabled={isAnyLoading}
         onClick={handleDeleteUnverified}
+        variant="outline-danger"
       />
       <Form.Control
         type="text"
