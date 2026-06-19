@@ -24,5 +24,5 @@ export const baseApi = createApi({
     return result;
   },
   endpoints: () => ({}),
-  tagTypes: ['Users', 'Me'],
+  tagTypes: ['Users', 'Me', 'User', 'UsersList', 'UsersPage'],
 });

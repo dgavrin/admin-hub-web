@@ -14,10 +14,15 @@ import { IconButton } from '@shared/ui/iconButton';
 
 interface UserToolbarProps {
   filterValue: string;
+  isUsersLoading: boolean;
   onFilterChange: (value: string) => void;
 }
 
-export function UserToolbar({ filterValue, onFilterChange }: UserToolbarProps) {
+export function UserToolbar({
+  filterValue,
+  isUsersLoading,
+  onFilterChange,
+}: UserToolbarProps) {
   const selectedIds = useAppSelector((state) => state.selection.selectedIds);
   const hasSelection = useAppSelector(selectHasSelection);
 
@@ -30,6 +35,7 @@ export function UserToolbar({ filterValue, onFilterChange }: UserToolbarProps) {
     useUnblockUsersMutation();
 
   const isAnyLoading =
+    isUsersLoading ||
     isBlockLoading ||
     isDeleteLoading ||
     isDeleteUnverifiedLoading ||
@@ -48,7 +54,7 @@ export function UserToolbar({ filterValue, onFilterChange }: UserToolbarProps) {
     <Stack
       direction="horizontal"
       gap={2}
-      className="border-bottom flex-wrap p-2"
+      className="border-bottom sticky top-0 flex-wrap bg-white p-2"
     >
       <Button
         variant="primary"

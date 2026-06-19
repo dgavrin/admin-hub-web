@@ -2,7 +2,7 @@ import { Form } from 'react-bootstrap';
 
 import { User, UserStatus, UserStatusBadge } from '@entities/user';
 import { selectIsUserSelected, toggleId } from '@features/user-selection';
-import { formatDate } from '@shared/lib/formatDate';
+import { formatDate } from '@shared/lib';
 import { useAppDispatch, useAppSelector } from '@shared/store/hooks';
 
 interface UserRowProps {
@@ -15,7 +15,9 @@ export function UserRow({ user }: UserRowProps) {
   );
   const dispatch = useAppDispatch();
 
-  const lastLoginAt = formatDate(new Date(user.lastLoginAt).toISOString());
+  const lastLoginAt = user.lastLoginAt
+    ? formatDate(new Date(user.lastLoginAt).toISOString())
+    : '-';
   const createdAt = formatDate(new Date(user.createdAt).toISOString());
 
   const handleSelect = () => {
