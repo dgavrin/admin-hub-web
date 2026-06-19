@@ -14,8 +14,15 @@ export interface User {
 }
 
 export const SORT_ORDER_VALUES = ['asc', 'desc'] as const;
+export const SORTABLE_USER_FIELDS = [
+  'name',
+  'email',
+  'status',
+  'lastLoginAt',
+  'createdAt',
+] as const;
 export type SortOrder = (typeof SORT_ORDER_VALUES)[number];
-export type SortableUserField = keyof Omit<User, 'id'>;
+export type SortableUserField = (typeof SORTABLE_USER_FIELDS)[number];
 
 export interface GetUsersPaginatedRequest {
   page: number;

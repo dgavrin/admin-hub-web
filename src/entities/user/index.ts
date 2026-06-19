@@ -1,4 +1,8 @@
-export { UserStatus, SORT_ORDER_VALUES } from './model/types';
+export {
+  UserStatus,
+  SORT_ORDER_VALUES,
+  SORTABLE_USER_FIELDS,
+} from './model/types';
 export type {
   User,
   SortOrder,

@@ -12,17 +12,19 @@ import { UserTable } from '@widgets/user-table';
 import { UserToolbar } from '@widgets/user-toolbar';
 
 const DEFAULT_LIMIT = 15;
-const DEFAULT_SORT_BY: GetUsersPaginatedRequest['sortBy'] = 'lastLoginAt';
-const DEFAULT_SORT_ORDER: GetUsersPaginatedRequest['sortOrder'] = 'desc';
 
 export function UsersPage() {
   const [searchValue, setSearchValue] = useState('');
+  const [sortBy, setSortBy] =
+    useState<GetUsersPaginatedRequest['sortBy']>('lastLoginAt');
+  const [sortOrder, setSortOrder] =
+    useState<GetUsersPaginatedRequest['sortOrder']>('desc');
   const debouncedSearchValue = useDebounce({ value: searchValue, delay: 300 });
 
   const queryArg: Omit<GetUsersPaginatedRequest, 'page'> = {
     limit: DEFAULT_LIMIT,
-    sortBy: DEFAULT_SORT_BY,
-    sortOrder: DEFAULT_SORT_ORDER,
+    sortBy,
+    sortOrder,
     search: debouncedSearchValue,
   };
 
@@ -52,6 +54,12 @@ export function UsersPage() {
           filterValue={searchValue}
           onFilterChange={setSearchValue}
           isUsersLoading={isLoading || isFetching || isFetchingNextPage}
+          sortBy={sortBy}
+          sortOrder={sortOrder}
+          onSortByChange={setSortBy}
+          onSortOrderToggle={() =>
+            setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))
+          }
         />
         {isLoading && (
           <p className="text-muted user-select-none py-4 text-center">
