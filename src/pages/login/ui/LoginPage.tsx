@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 
 import { LoginForm } from '@features/auth-by-credentials';
 import { AuthCard } from '@widgets/auth-card';
@@ -13,7 +14,9 @@ export function LoginPage() {
         </p>
       }
     >
-      <LoginForm />
+      <Suspense fallback={'Loading...'}>
+        <LoginForm />
+      </Suspense>
     </AuthCard>
   );
 }
