@@ -1,7 +1,12 @@
 import { Button, Form, Stack } from 'react-bootstrap';
 import { BsLock, BsPersonX, BsTrash, BsUnlock } from 'react-icons/bs';
 
-import { BulkIdsRequest } from '@entities/user';
+import {
+  BulkIdsRequest,
+  SORTABLE_USER_FIELDS,
+  SortOrder,
+  SortableUserField,
+} from '@entities/user';
 import { selectHasSelection } from '@features/user-selection';
 import {
   useBlockUsersMutation,
@@ -15,13 +20,21 @@ import { IconButton } from '@shared/ui/iconButton';
 interface UserToolbarProps {
   filterValue: string;
   isUsersLoading: boolean;
+  sortBy: SortableUserField;
+  sortOrder: SortOrder;
   onFilterChange: (value: string) => void;
+  onSortByChange: (value: SortableUserField) => void;
+  onSortOrderToggle: () => void;
 }
 
 export function UserToolbar({
-  filterValue,
-  isUsersLoading,
+  filterValue = '',
+  isUsersLoading = false,
+  sortBy = 'lastLoginAt',
+  sortOrder = 'desc',
   onFilterChange,
+  onSortByChange,
+  onSortOrderToggle,
 }: UserToolbarProps) {
   const selectedIds = useAppSelector((state) => state.selection.selectedIds);
   const hasSelection = useAppSelector(selectHasSelection);
@@ -87,9 +100,30 @@ export function UserToolbar({
         onClick={handleDeleteUnverified}
         variant="outline-danger"
       />
+      <Form.Select
+        size="sm"
+        className="ms-auto"
+        style={{ maxWidth: '220px' }}
+        value={sortBy}
+        onChange={(e) => onSortByChange(e.target.value as SortableUserField)}
+        disabled={isAnyLoading}
+      >
+        {SORTABLE_USER_FIELDS.map((field) => (
+          <option key={field} value={field}>
+            Sort by {field}
+          </option>
+        ))}
+      </Form.Select>
+      <Button
+        size="sm"
+        variant="outline-secondary"
+        onClick={onSortOrderToggle}
+        disabled={isAnyLoading}
+      >
+        {sortOrder === 'asc' ? 'ASC' : 'DESC'}
+      </Button>
       <Form.Control
         type="text"
-        className="ms-auto"
         style={{ maxWidth: '320px' }}
         placeholder="Search by name or email"
         value={filterValue}
