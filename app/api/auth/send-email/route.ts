@@ -1,15 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import * as nodemailer from 'nodemailer';
 
-type SendEmailRequest = NextRequest & {
-  body: {
-    email: string;
-    verificationUrl: string;
-  };
+type SendEmailBody = {
+  email: string;
+  verificationUrl: string;
 };
 
-export async function POST(request: SendEmailRequest) {
-  const { email, verificationUrl } = await request.json();
+export async function POST(request: NextRequest) {
+  const { email, verificationUrl }: SendEmailBody = await request.json();
 
   const transporter = nodemailer.createTransport({
     service: 'gmail',
