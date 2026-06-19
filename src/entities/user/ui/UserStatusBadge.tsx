@@ -6,7 +6,7 @@ const STATUS_CONFIG: Record<
   UserStatus,
   { bg: BadgeProps['bg']; label: string }
 > = {
-  [UserStatus.UNVERIFIED]: { bg: 'success', label: 'Unverified' },
+  [UserStatus.UNVERIFIED]: { bg: 'warning', label: 'Unverified' },
   [UserStatus.ACTIVE]: { bg: 'success', label: 'Active' },
   [UserStatus.BLOCKED]: { bg: 'danger', label: 'Blocked' },
 };

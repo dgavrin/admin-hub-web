@@ -9,9 +9,28 @@ export interface User {
   name: string;
   email: string;
   status: UserStatus;
-  lastLoginAt: Date;
-  createdAt: Date;
+  lastLoginAt: string | null;
+  createdAt: string;
 }
+
+export const SORT_ORDER_VALUES = ['asc', 'desc'] as const;
+export type SortOrder = (typeof SORT_ORDER_VALUES)[number];
+export type SortableUserField = keyof Omit<User, 'id'>;
+
+export interface GetUsersPaginatedRequest {
+  page: number;
+  limit: number;
+  sortBy: SortableUserField;
+  sortOrder: SortOrder;
+  search?: string;
+}
+
+export type PaginatedResponse<T> = {
+  data: T[];
+  total: number;
+  page: number;
+  limit: number;
+};
 
 export interface LoginRequest {
   email: string;

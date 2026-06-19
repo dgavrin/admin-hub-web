@@ -1,5 +1,6 @@
 /* eslint-disable import/no-unassigned-import */
-import { Inter, Montserrat } from 'next/font/google';
+import { Montserrat } from 'next/font/google';
+import { Toaster } from 'sonner';
 
 import { StoreProvider } from '@app/providers';
 
@@ -26,7 +27,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={montserrat.className}>
-        <StoreProvider>{children}</StoreProvider>
+        <StoreProvider>
+          {children}
+          <Toaster position="bottom-right" richColors />
+        </StoreProvider>
       </body>
     </html>
   );
