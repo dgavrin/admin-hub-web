@@ -1,5 +1,5 @@
-export function formatDate(date: string | null): string {
-  if (!date) return '';
+export function formatDate(date: string | null | undefined): string {
+  if (!date) return '-';
   return new Intl.DateTimeFormat('en-US', {
     day: '2-digit',
     month: '2-digit',

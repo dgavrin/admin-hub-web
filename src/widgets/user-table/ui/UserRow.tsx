@@ -15,10 +15,8 @@ export function UserRow({ user }: UserRowProps) {
   );
   const dispatch = useAppDispatch();
 
-  const lastLoginAt = user.lastLoginAt
-    ? formatDate(new Date(user.lastLoginAt).toISOString())
-    : '-';
-  const createdAt = formatDate(new Date(user.createdAt).toISOString());
+  const lastLoginAt = formatDate(user.lastLoginAt);
+  const createdAt = formatDate(user.createdAt);
 
   const handleSelect = () => {
     dispatch(toggleId(user.id));
