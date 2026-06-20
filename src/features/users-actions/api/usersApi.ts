@@ -28,7 +28,7 @@ export const usersApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getUsers: build.query<User[], void>({
       query: () => '/users',
-      providesTags: ['Users'],
+      providesTags: [{ type: 'UsersList', id: USERS_LIST_FALLBACK_TAG_ID }],
     }),
     blockUsers: build.mutation<BulkResponse, BulkIdsRequest>({
       query: (body) => ({
