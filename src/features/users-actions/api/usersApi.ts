@@ -2,7 +2,6 @@ import {
   BulkIdsRequest,
   BulkResponse,
   GetUsersPaginatedRequest,
-  PaginatedResponse,
   User,
 } from '@entities/user';
 import { baseApi } from '@shared/api/baseApi';
@@ -27,69 +26,9 @@ const buildUsersListKey = (
 
 export const usersApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
-    getUsers: build.infiniteQuery<
-      PaginatedResponse<User>,
-      Omit<GetUsersPaginatedRequest, 'page'>,
-      number
-    >({
-      infiniteQueryOptions: {
-        initialPageParam: 1,
-        getNextPageParam: (lastPage) => {
-          const totalPages = Math.max(
-            1,
-            Math.ceil(lastPage.total / lastPage.limit),
-          );
-          return lastPage.page < totalPages ? lastPage.page + 1 : undefined;
-        },
-        getPreviousPageParam: (firstPage) =>
-          firstPage.page > 1 ? firstPage.page - 1 : undefined,
-      },
-      query: ({ queryArg, pageParam }) => {
-        const params: GetUsersPaginatedRequest = {
-          ...DEFAULT_USERS_QUERY,
-          ...queryArg,
-          search: queryArg.search || undefined,
-          page: pageParam,
-        };
-
-        return {
-          url: `${BASE_URL}`,
-          method: 'GET',
-          params,
-        };
-      },
-      providesTags: (result, _error, queryArg) => {
-        const listKey = buildUsersListKey({
-          ...DEFAULT_USERS_QUERY,
-          ...queryArg,
-        });
-
-        if (!result) {
-          return [
-            {
-              type: 'UsersList' as const,
-              id: listKey,
-            },
-            { type: 'UsersList' as const, id: USERS_LIST_FALLBACK_TAG_ID },
-          ];
-        }
-
-        const pageTags = result.pages.map((page) => ({
-          type: 'UsersPage' as const,
-          id: `${listKey}:${page.page}`,
-        }));
-
-        const userTags = result.pages.flatMap((page) =>
-          page.data.map((user) => ({ type: 'User' as const, id: user.id })),
-        );
-
-        return [
-          { type: 'UsersList' as const, id: listKey },
-          { type: 'UsersList' as const, id: USERS_LIST_FALLBACK_TAG_ID },
-          ...pageTags,
-          ...userTags,
-        ];
-      },
+    getUsers: build.query<User[], void>({
+      query: () => '/users',
+      providesTags: ['Users'],
     }),
     blockUsers: build.mutation<BulkResponse, BulkIdsRequest>({
       query: (body) => ({
@@ -152,7 +91,7 @@ export const usersApi = baseApi.injectEndpoints({
 });
 
 export const {
-  useGetUsersInfiniteQuery,
+  useGetUsersQuery,
   useBlockUsersMutation,
   useUnblockUsersMutation,
   useDeleteUsersMutation,
