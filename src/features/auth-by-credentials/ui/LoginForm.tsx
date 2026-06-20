@@ -74,10 +74,7 @@ export function LoginForm() {
   };
 
   useEffect(() => {
-    if (hasHandledVerifyStatusRef.current) {
-      setVerifyMessage(null);
-      return;
-    }
+    if (hasHandledVerifyStatusRef.current) return;
     const emailVerified = searchParams?.get('emailVerified');
     const emailVerifyError = searchParams?.get('emailVerifyError');
     if (!emailVerified && !emailVerifyError) return;
