@@ -1,5 +1,5 @@
 export {
-  useGetUsersQuery,
+  useGetUsersInfiniteQuery,
   useBlockUsersMutation,
   useUnblockUsersMutation,
   useDeleteUsersMutation,
